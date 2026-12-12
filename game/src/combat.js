@@ -116,7 +116,10 @@ export function tacticalRead(run) {
     if (run.gear.has('cloak')) options.push({ key: '5', text: 'Cloak-hide in the pines — it loses you, next strike x2' });
   } else {
     options.push({ key: 'move', text: `${def.habit}. Close in, or let it come to ground you choose.` });
-    if (run.gear.has('rope')) options.push({ key: '1', text: 'Rope-pull an adjacent foe onto scree or ice' });
+    const adjacent = foes.some((e) => Math.abs(e.x - p.x) + Math.abs(e.y - p.y) === 1);
+    if (run.gear.has('rope') && adjacent) options.push({ key: '1', text: 'Rope-pull the adjacent foe onto scree or ice' });
+    else if (nearPine) options.push({ key: 'move', text: 'Take the pine cover beside you before it closes in' });
+    else options.push({ key: 'Space', text: 'Brace and bank stamina for the fight you choose' });
   }
   return { threat, def, options: options.slice(0, 4), inLane };
 }

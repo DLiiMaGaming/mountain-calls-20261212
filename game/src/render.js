@@ -180,7 +180,7 @@ function drawSide(ctx, run, region) {
   y = wrap(ctx, QUESTS[run.world.questKind].goal, x, y + 16, w - 118, 18, 3);
   ctx.fillStyle = run.world.quest.done ? '#a8e8a0' : '#8fb8d8';
   ctx.font = 'bold 14px ui-monospace, monospace';
-  ctx.fillText(run.world.quest.done ? '✓ QUEST SETTLED — walk home through the changed pass'
+  ctx.fillText(run.world.quest.done ? '✓ QUEST SETTLED — walk home'
                                      : '○ quest not yet settled', x, y + 4);
   y += 26;
   ctx.fillStyle = '#5ee8d8';
@@ -248,7 +248,7 @@ function drawBottom(ctx, run) {
   ctx.font = '13.5px ui-monospace, monospace';
   ctx.fillText('Move arrows/WASD/vi/click · bump = strike · 1 rope · 2 lantern · 3 bell · 4 pick · 5 cloak · Space brace · F eat · H help · R restart · N new seed', 28, 684);
   ctx.fillStyle = '#62748c';
-  ctx.font = '12.5px ui-monospace, monospace';
+  ctx.font = '11.5px ui-monospace, monospace';
   ctx.fillText('ASCII art & code: original — no external art packs.  Legend: ' +
     TILE_LEGEND.slice(0, 6).map(([g, n]) => `${g} ${n}`).join(' · ') + ' · ' +
     TILE_LEGEND.slice(6).map(([g, n]) => `${g} ${n}`).join(' · '), 28, 702);
