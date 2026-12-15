@@ -1,6 +1,1 @@
-[
-  { "name": "1-encounter.jpg", "query": "?shot=encounter&seed=12012" },
-  { "name": "2-quest.jpg", "query": "?shot=quest&seed=12012" },
-  { "name": "3-return.jpg", "query": "?shot=return&seed=12012" },
-  { "name": "4-end.jpg", "query": "?shot=end&seed=12012" }
-]
+[{"name":"1-encounter.jpg","query":"?shot=encounter&seed=12012"},{"name":"2-quest.jpg","query":"?shot=quest&seed=12011"},{"name":"3-return.jpg","query":"?shot=return&seed=12012"},{"name":"4-end.jpg","query":"?shot=end&seed=12012"}]

@@ -2,10 +2,11 @@
 // judge (and player) needs priced in the panel on the right — seed, region,
 // quest, clue, gear, telegraphed intents and their counters.
 
-import { MAP_W, MAP_H, REGIONS, GEAR, ENEMIES, QUESTS, TILE_LEGEND } from './config.js';
+import { MAP_W, MAP_H, REGIONS, GEAR, ENEMIES, QUESTS } from './config.js';
 import { tileAt } from './world.js';
 import { tacticalRead, dangerTiles, INTENT_LABEL } from './combat.js';
 import { questLine } from './state.js';
+import { MOUNTAIN_ART, ART_CREDIT } from './art.js';
 
 export const VIEW_W = 1280;
 export const VIEW_H = 720;
@@ -179,9 +180,9 @@ function drawSide(ctx, run, region) {
   ctx.font = '14.5px ui-monospace, monospace';
   y = wrap(ctx, QUESTS[run.world.questKind].goal, x, y + 16, w - 118, 18, 3);
   ctx.fillStyle = run.world.quest.done ? '#a8e8a0' : '#8fb8d8';
-  ctx.font = 'bold 14px ui-monospace, monospace';
-  ctx.fillText(run.world.quest.done ? '✓ QUEST SETTLED — walk home'
-                                     : '○ quest not yet settled', x, y + 4);
+  ctx.font = 'bold 12.5px ui-monospace, monospace';
+  ctx.fillText(run.world.quest.done ? '✓ QUEST SETTLED — reach shrine (S) to WIN'
+                                     : '○ not settled · 1 of 3 seed quests: relic/curse/beast', x, y + 4);
   y += 26;
   ctx.fillStyle = '#5ee8d8';
   ctx.font = '14px ui-monospace, monospace';
@@ -248,10 +249,8 @@ function drawBottom(ctx, run) {
   ctx.font = '13.5px ui-monospace, monospace';
   ctx.fillText('Move arrows/WASD/vi/click · bump = strike · 1 rope · 2 lantern · 3 bell · 4 pick · 5 cloak · Space brace · F eat · H help · R restart · N new seed', 28, 684);
   ctx.fillStyle = '#62748c';
-  ctx.font = '11.5px ui-monospace, monospace';
-  ctx.fillText('ASCII art & code: original — no external art packs.  Legend: ' +
-    TILE_LEGEND.slice(0, 6).map(([g, n]) => `${g} ${n}`).join(' · ') + ' · ' +
-    TILE_LEGEND.slice(6).map(([g, n]) => `${g} ${n}`).join(' · '), 28, 702);
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.fillText(ART_CREDIT + '  @ you · # peak · T pine · : scree · = ice · ~ water · >/< way · S shrine', 28, 702);
 }
 
 function drawHelp(ctx) {
@@ -287,33 +286,42 @@ function drawOutcome(ctx, run) {
   const win = run.over.kind === 'win';
   ctx.fillStyle = 'rgba(5,10,18,0.82)';
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-  panel(ctx, 300, 120, 680, 470, null);
+  panel(ctx, 290, 84, 700, 552, null);
   ctx.textAlign = 'center';
   ctx.fillStyle = win ? '#a8e8a0' : '#ff8a7a';
   ctx.font = 'bold 40px ui-monospace, monospace';
-  ctx.fillText(win ? 'THE MOUNTAIN LETS YOU GO' : 'THE MOUNTAIN KEEPS YOU', VIEW_W / 2, 200);
+  ctx.fillText(win ? 'THE MOUNTAIN LETS YOU GO' : 'THE MOUNTAIN KEEPS YOU', VIEW_W / 2, 142);
+  // The pass in miniature: original ASCII art (art.js), credited below.
+  ctx.textAlign = 'left';
+  ctx.font = 'bold 16px ui-monospace, monospace';
+  ctx.fillStyle = win ? '#a8d8b0' : '#8fb8d8';
+  MOUNTAIN_ART.forEach((line, i) => ctx.fillText(line, 452, 172 + i * 19));
+  ctx.textAlign = 'center';
   ctx.fillStyle = '#e8eef6';
   ctx.font = '17px ui-monospace, monospace';
   const questName = QUESTS[run.world.questKind].title.toLowerCase();
   const lines = win
-    ? [`You settled the quest — ${questName} — and walked`,
-       'back through the changed pass to the shrine.']
+    ? [`WIN — you settled the quest (${questName}), crossed`,
+       'the changed pass home, and reached the shrine (S).']
     : [`Death ends the run in region ${run.region + 1}/9, ${REGIONS[run.region].name}.`,
        run.over.why ? `Cause: ${run.over.why}.` : '',
        run.world.quest.done ? 'The quest was settled, but the way home was not.'
                             : `The quest — ${questName} — goes unsettled.`];
-  lines.forEach((line, i) => ctx.fillText(line, VIEW_W / 2, 246 + i * 26));
+  lines.forEach((line, i) => ctx.fillText(line, VIEW_W / 2, 372 + i * 25));
   ctx.font = '16px ui-monospace, monospace';
   ctx.fillStyle = '#c8d4e4';
   const stats = [
     `seed ${run.seed} · turns ${run.turn} · regions reached ${run.visitedCount}/9`,
     `foes down ${run.kills} · gear carried ${run.gear.size}/6 · rations left ${run.player.rations}`,
-    `clue read: ${run.world.clueRead ? 'yes' : 'no'} · quest settled: ${run.world.quest.done ? 'yes' : 'no'}`,
+    `clue read: ${run.world.clueRead ? 'yes' : 'no'} · quest settled: ${run.world.quest.done ? 'yes' : 'no'} · outcome: ${win ? 'WIN' : 'DEATH'}`,
   ];
-  stats.forEach((line, i) => ctx.fillText(line, VIEW_W / 2, 360 + i * 28));
+  stats.forEach((line, i) => ctx.fillText(line, VIEW_W / 2, 462 + i * 26));
+  ctx.font = '12.5px ui-monospace, monospace';
+  ctx.fillStyle = '#8fb8d8';
+  ctx.fillText(ART_CREDIT, VIEW_W / 2, 552);
   ctx.fillStyle = '#ffd75e';
   ctx.font = 'bold 18px ui-monospace, monospace';
-  ctx.fillText('Press R to retry this seed · N for a new mountain', VIEW_W / 2, 500);
+  ctx.fillText('Press R to retry this seed · N for a new mountain', VIEW_W / 2, 592);
   ctx.textAlign = 'left';
 }
 

@@ -5,7 +5,7 @@
 [![reward](https://make.fun/badge/u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890/DLiiMaGaming/mountain-calls-20261212/reward.svg)](https://make.fun/c/u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890)
 
 An original desktop-browser ASCII roguelike, entered in the
-[make.fun bounty](https://make.fun/c/u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890)
+[make.fun bounty](https://make.fun/bounty/u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890)
 "When the Mountain Calls: The ASCII Roguelike".
 
 One `@` adventurer crosses a seeded mountain pass of **nine connected
@@ -42,7 +42,7 @@ Move with arrows / WASD / vi-keys or click; bump an enemy to strike;
 
 - `game/` — the game as static files (`index.html` + ES modules in `game/src/`,
   one clear job each: `config`, `random`, `world`, `combat`, `state`,
-  `render`, `input`, `shots`, `main`).
+  `render`, `input`, `shots`, `art`, `main`).
 - `screenshots/` — four real browser renders of the game (encounter, quest,
   changed return, outcome), each with a `.jpg.b64` text twin so a text-only
   push preserves the exact bytes; `main.ts` decodes the twin when the `.jpg`
@@ -52,5 +52,7 @@ Move with arrows / WASD / vi-keys or click; bump an enemy to strike;
 - `vendor/makefun-game.ts` — make.fun's game library, unchanged.
 - `shots.json` — the screenshot scenes (`?shot=encounter|quest|return|end`).
 
-ASCII art and code are original, drawn for this game; no external art packs
-are used. MIT licensed — see `LICENSE`.
+ASCII art and code are original, drawn for this game by DLiiMaGaming
+(including the hand-drawn ASCII mountain in `game/src/art.js`, shown on the
+win/death outcome screen); no external art packs are used. MIT licensed —
+see `LICENSE`.

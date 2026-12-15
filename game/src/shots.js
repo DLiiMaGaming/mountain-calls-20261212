@@ -29,7 +29,8 @@ function refresh(run) {
 export function stageShot(name, seed) {
   const run = createRun(seed);
   if (name === 'quest') {
-    // Region 3, Frozen Tarn: clue read, crampons earned, ice gate ahead.
+    // Region 3, Frozen Tarn, on a curse seed (12011): clue read, crampons
+    // earned, ice gate ahead — a second quest variant, proven on screen.
     run.region = 2;
     run.world.clueRead = true;
     run.gear = new Set(['rope', 'lantern', 'crampons']);
@@ -64,7 +65,7 @@ export function stageShot(name, seed) {
     region.enemies = [makeEnemy('warden', 19, 12), makeEnemy('wisp', 14, 6)];
     run.log = [];
     log(run, 'THE PASS HAS CHANGED: avalanche rock (O), meltwater (~), turned wind, wardens (W).');
-    log(run, 'Quest settled. Walk back through regions 5→1 to the shrine (S). Death still ends the run.');
+    log(run, 'Quest settled. Walk back through regions 5→1 and reach the shrine (S) to WIN. Death still ends the run.');
     markTaken(run); refresh(run);
     return run;
   }
